@@ -16,39 +16,22 @@ class counter_environment;
     virtual counter_if vif;
 
     function new(virtual counter_if vif);
-
         this.vif = vif;
-
-        // Mailbox creation
         cgen2cdriv = new();
-        cmon2cscb = new();
-
-        // Component instantiation
+        cmon2cscb  = new();
         gen  = new(cgen2cdriv);
         driv = new(cgen2cdriv, vif);
         mon  = new(cmon2cscb, vif);
         scb  = new(cmon2cscb);
-
     endfunction
 
     task run();
-
         fork
-
             gen.main();
-
             driv.main();
-
             mon.main();
-
             scb.main();
-
         join
-
-        $display("\n--------------------------------");
-        $display("ENVIRONMENT EXECUTION COMPLETED");
-        $display("--------------------------------");
-
     endtask
 
 endclass
