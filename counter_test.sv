@@ -1,4 +1,5 @@
 `include "counter_environment.sv"
+
 program test(counter_if intf);
 
     counter_environment env;
